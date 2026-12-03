@@ -18,13 +18,13 @@ pipeline {
                     if (isUnix()) {
                         sh '''
                             rm -rf results html-report
-                            "${JMETER_HOME}/bin/jmeter" -n -t tests/launch-3.jmx -l results.jtl -e -o html-report
+                            "${JMETER_HOME}/bin/jmeter" -n -t launch-3.jmx -l results.jtl -e -o html-report
                         '''
                     } else {
                         bat '''
                             if exist results.jtl del results.jtl
                             if exist html-report rmdir /s /q html-report
-                            "%JMETER_HOME%\\bin\\jmeter.bat" -n -t tests\\launch-3.jmx -l results.jtl -e -o html-report
+                            "%JMETER_HOME%\\bin\\jmeter.bat" -n -t launch-3.jmx -l results.jtl -e -o html-report
                         '''
                     }
                 }
